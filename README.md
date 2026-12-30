@@ -1,32 +1,43 @@
-# Shellwright
+# Shellwright · Fabric
 
-Generate Minecraft domes, ellipsoids and toroids with adjustable wall thickness. Inspect layers and export compressed Sponge v2 schematics locally.
+**[Download Shellwright-1.0.0+mc1.21.1.jar](https://github.com/PlutoClient/Shellwright/raw/refs/heads/main/downloads/Shellwright-1.0.0+mc1.21.1.jar)** · [Report a bug](https://github.com/PlutoClient/Shellwright/issues) · [Original browser edition](BROWSER.md)
 
-**[Download the ZIP](https://github.com/PlutoClient/Shellwright/archive/refs/heads/main.zip)** · [Report a problem](https://github.com/PlutoClient/Shellwright/issues)
+Client-side mod for **Minecraft Java Edition 1.21.1**, Java 21. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.16.14 or newer, then place this JAR and [Fabric API 0.116.5 for 1.21.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.5+1.21.1/fabric-api-0.116.5+1.21.1.jar) in your instance's `mods` directory. Launch the Fabric profile. No installation on the server is needed.
 
-Extract the entire folder, then open **index.html** in a current desktop Chrome, Edge or Firefox. Keep **engine.js** beside it. The demo loads automatically. No server, game installation, sign-in or network connection is required. This is a companion tool, so it stays outside your mods folder.
+In a world, type **`/shellwright`** in chat or assign **Open Shellwright** in Options → Controls → Key Binds → Miscellaneous. The shortcut starts unbound. The slash command is registered on the client. Use the wheel or arrow buttons to scroll. **Folder** opens the local `shellwright/` directory under the instance root, where exports are written with unique filenames.
 
-## Generate a blueprint
+![Shellwright screen in Minecraft Java 1.21.1](preview.png)
 
-1. Pick an open dome, ellipsoid or torus. Enter the bounding box dimensions in blocks. For a torus, the hole is a percentage of the outer horizontal diameter.
-2. Choose wall thickness and a material. Generate to update the estimates and both exports. Stacks and 27-slot boxes round up. Preview colors show lighting and cuts, independently of material.
-3. Use the layer slider or +/- buttons. **Cut at layer** hides everything above that level in the 3D preview only. The top-down view starts at X 0, Z 0 in the northwest. CSV gives every contiguous X run by Y and Z with inclusive endpoints.
-4. **Save .schem** writes the entire model including air as a gzip-compressed [Sponge v2 schematic](https://github.com/SpongePowered/Schematic-Specification/blob/master/versions/schematic-2.md) with a two-entry local palette, offset zero and [Java 1.20.4](https://minecraft.wiki/w/Java_Edition_1.20.4) data version 3700. Use an editor that reads this format. Test in an empty area of a disposable copy. Pasting air can erase existing blocks.
+## Using the mod
 
-## Geometry
+Design a shell, inspect the layer plan, then export a compressed Sponge v2 schematic or CSV. This tool does not place or replace world blocks.
 
-Occupancy is sampled at voxel centers. Two distance sweeps count face-adjacent steps from air to create a shell. An open dome ignores the space beneath its base. Thin walls, extreme aspect ratios and small rings can leave gaps, disconnected blocks or empty layers. The dimensions specify a sampling grid, so the occupied span can be smaller. The tool does not check structural support or watertightness.
+Type a shape, width, height, depth, wall thickness, material and optional torus hole percentage. Press **Build**. Examples:
 
-Maximum of 129 blocks per axis. Export contains no entities, block entities, biomes or modded blocks. Automated tests decode the compressed NBT independently. In-game import and third-party editor compatibility should be checked for your version.
-
-## Development
-
-The calculations live in `engine.js`. The page contains the interface and local export logic. Run the tests with Node.js 22 or newer from the extracted folder.
-
-```sh
-node --test test.cjs
+```text
+dome 47 21 47 1 stone_bricks
+ellipsoid 39 21 33 2 glass
+torus 55 13 55 solid oxidized_copper 45
 ```
 
-When reporting a bug, include your browser, the steps and a small synthetic example. Keep private world data and third-party assets out of issues. Pull requests with a regression test are welcome.
+Switch between the approximate column preview and exact layer view with **3D / 2D**. Change Y with the two step buttons. The northwest corner is X 0, Z 0. Row endpoints are inclusive. **.schem** and **Rows CSV** export the entire last generated shape.
 
-MIT licensed. Independent project, unaffiliated with Mojang or Microsoft.
+Dimensions 3–129. Wall 1–64, or solid/0. Hole 10–80 percent. Materials: stone_bricks, smooth_quartz, glass, deepslate_tiles, prismarine, yellow_concrete, oxidized_copper, sea_lantern. Thickness uses six-direction voxel distance. Extreme settings can leave disconnected blocks. Uses a two-block palette with data version 3700 for compatibility with the original exporter. **The schematic includes air.** Test in an empty area of a spare world before pasting.
+
+## Verification and development
+
+SHA-256 of the prebuilt mod:
+
+```text
+5d54892a5fa75f56c983008d15ebe30e7bb445eb8ce4039f462d7cfc3ff00f3e
+```
+
+The published JAR was compiled with Java 21 and remapped from Yarn names to Fabric intermediary with Tiny Remapper. The repository also includes a Loom build for development. With JDK 21 and Gradle 8.12, run `gradle build` for the remapped JAR under `build/libs` and `gradle runClient` for a development client. Use the regular JAR, not the sources archive.
+
+Run the Java checks independently from the repository root with a JDK:
+```sh
+javac -encoding UTF-8 -d build/checks src/main/java/dev/plutoclient/shellwright/Core.java src/test/java/dev/plutoclient/shellwright/Checks.java
+java -ea -cp build/checks dev.plutoclient.shellwright.Checks
+```
+
+This independent community mod is MIT licensed. It is not affiliated with Mojang or Microsoft. Keep private world data and third-party assets out of bug reports.

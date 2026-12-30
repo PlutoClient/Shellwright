@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "shellwright",
+  "version": "1.0.0",
+  "name": "Shellwright",
+  "environment": "client",
+  "authors": [
+    "PlutoClient"
+  ],
+  "license": "MIT",
+  "description": "Generate Minecraft domes, ellipsoids and toroids with adjustable wall thickness. Inspect layers and export compressed Sponge v2 schematics locally.",
+  "contact": {
+    "sources": "https://github.com/PlutoClient/Shellwright",
+    "issues": "https://github.com/PlutoClient/Shellwright/issues"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.plutoclient.shellwright.Client"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": ">=0.116.5",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}
